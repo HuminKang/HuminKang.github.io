@@ -1,0 +1,51 @@
+:root {
+  color-scheme: dark;
+  --background: #101014;
+  --surface: #18181f;
+  --text: #f2f1ef;
+  --muted: #aaa8b2;
+  --border: #30303b;
+  --accent: #d88a3b;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #fbfaf8;
+  --surface: #fff;
+  --text: #1d1b1a;
+  --muted: #62616a;
+  --border: #ddd9d3;
+  --accent: #ae601d;
+}
+
+* { box-sizing: border-box; }
+html { min-height: 100%; background: var(--background); }
+body { min-height: 100vh; margin: 0; background: var(--background); color: var(--text); font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.page { width: min(100% - 48px, 1040px); min-height: 100vh; margin: auto; display: flex; flex-direction: column; }
+.header { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px 0; }
+.brand { color: var(--text); font-size: 18px; font-weight: 700; letter-spacing: -.04em; text-decoration: none; white-space: nowrap; }
+.brand span, h1 span { color: var(--accent); }
+.controls, .languages { display: flex; align-items: center; }
+.controls { gap: 10px; }
+.languages, .theme-button { border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.languages { padding: 4px; }
+.languages button, .theme-button { min-width: 43px; height: 39px; color: var(--muted); cursor: pointer; font: inherit; }
+.languages button { border: 0; border-radius: 7px; background: transparent; font-size: 13px; font-weight: 700; }
+.languages button[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 15%, var(--surface)); color: var(--accent); }
+.theme-button { display: grid; place-items: center; width: 49px; height: 49px; }
+.theme-button:hover, .languages button:hover { color: var(--text); }
+.intro { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 72px 0 132px; }
+.eyebrow { margin: 0 0 20px; color: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: .15em; }
+h1 { margin: 0; font-size: clamp(56px, 9vw, 106px); line-height: 1.08; letter-spacing: -.075em; }
+.subtitle { margin: 32px 0 0; font-size: clamp(22px, 3vw, 30px); font-weight: 600; letter-spacing: -.04em; }
+.description { margin: 16px 0 0; color: var(--muted); font-size: 17px; }
+footer { padding: 30px 0; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+@media (max-width: 600px) {
+  .page { width: min(100% - 36px, 1040px); }
+  .header { padding: 20px 0; }
+  .brand { font-size: 16px; }
+  .intro { padding: 64px 0 110px; }
+  .description { font-size: 15px; }
+}
